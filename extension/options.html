@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="optionsTitle">KeenKit Headers – editor</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-32.png" alt="" width="24" height="24">
+      <h1 data-i18n="extShortName">KeenKit Headers</h1>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <label class="switch">
+      <span data-i18n="pauseLabel">Pause</span>
+      <input type="checkbox" role="switch" id="pause" data-i18n-attr="aria-label:pauseAriaLabel">
+    </label>
+  </header>
+
+  <div class="notices">
+    <section id="access" class="banner warn" hidden aria-labelledby="access-title">
+      <strong id="access-title" data-i18n="accessTitle">Allow site access to change headers</strong>
+      <p data-i18n="accessExplain">Chrome needs site access to apply this profile. Chrome sends configured request headers to matching servers.</p>
+      <button type="button" id="access-button" class="button primary" data-i18n="accessButton">Allow site access</button>
+    </section>
+    <section id="paused" class="banner paused" hidden>
+      <p data-i18n="pausedBanner">Paused. Chrome confirmed that the rules were removed.</p>
+    </section>
+    <section id="error" class="banner error" hidden>
+      <p id="rule-warning" data-i18n="warningUnverified" hidden></p>
+      <p id="rule-error" data-i18n="errorExplain" hidden></p>
+      <button type="button" id="retry-rules" class="button" data-i18n="retryRules"></button>
+      <button type="button" id="disable-help" class="button" data-i18n="disableHelp"></button>
+    </section>
+    <button type="button" id="retry-save" class="button" data-i18n="retrySave" hidden></button>
+    <button type="button" id="reload" class="button" data-i18n="reloadSettings" hidden></button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-labelledby="profiles-heading">
+      <h2 id="profiles-heading" data-i18n="profilesHeading">Profiles</h2>
+      <ul id="profile-list" class="profile-list"></ul>
+      <div class="profile-actions">
+        <button type="button" id="new-profile" class="button" data-i18n="newProfile">New</button>
+        <button type="button" id="duplicate-profile" class="button" data-i18n="duplicateProfile">Duplicate</button>
+        <button type="button" id="move-up" class="icon-button" data-i18n-attr="aria-label:moveUp;title:moveUp"></button>
+        <button type="button" id="move-down" class="icon-button" data-i18n-attr="aria-label:moveDown;title:moveDown"></button>
+        <button type="button" id="delete-profile" class="button danger" data-i18n="deleteProfile">Delete</button>
+      </div>
+
+      <section class="io" aria-labelledby="io-heading">
+        <h2 id="io-heading" data-i18n="ioHeading">Import and export</h2>
+        <div class="io-buttons">
+          <button type="button" id="import-file" class="button" data-i18n="importFile">Import from file…</button>
+          <button type="button" id="export-one" class="button" data-i18n="exportOne">Export this profile</button>
+          <button type="button" id="export-all" class="button" data-i18n="exportAll">Export all profiles</button>
+        </div>
+        <input type="file" id="import-input" accept=".json,application/json" hidden>
+        <details class="paste">
+          <summary data-i18n="pasteSummary">Paste JSON instead</summary>
+          <label for="import-text" class="visually-hidden" data-i18n="pasteLabel">JSON to import</label>
+          <textarea id="import-text" rows="5" spellcheck="false"></textarea>
+          <button type="button" id="import-paste" class="button" data-i18n="pasteButton">Import pasted JSON</button>
+        </details>
+        <p class="small muted" data-i18n="importHint">Reads files exported by KeenKit Headers and the JSON export of other header tools. Imported profiles are added to your list.</p>
+        <div id="import-report" class="report" role="status" aria-live="polite" hidden></div>
+      </section>
+    </aside>
+
+    <main class="editor" aria-labelledby="editor-heading">
+      <div class="editor-head">
+        <h2 id="editor-heading" class="visually-hidden" data-i18n="editorHeading">Edit profile</h2>
+        <label for="profile-name" data-i18n="profileNameLabel">Profile name</label>
+        <input type="text" id="profile-name" maxlength="80" autocomplete="off">
+        <span id="active-tag" class="tag" data-i18n="activeTag">In use</span>
+        <button type="button" id="activate" class="button primary" data-i18n="useProfile">Review and apply</button>
+      </div>
+      <p id="inactive-note" class="muted" data-i18n="inactiveNote">Edits are saved as a draft. Review and apply them to change live traffic.</p>
+      <div id="profile-issues" class="banner error" hidden></div>
+
+      <section class="card" id="destinations" aria-labelledby="destinations-heading">
+        <h3 id="destinations-heading" data-i18n="destinationsTitle"></h3>
+        <label for="scope-mode" data-i18n="scopeModeLabel"></label>
+        <select id="scope-mode">
+          <option value="" data-i18n="scopeUnset"></option>
+          <option value="filtered" data-i18n="scopeFiltered"></option>
+          <option value="hosts" data-i18n="scopeHosts"></option>
+          <option value="http" data-i18n="scopeHttp"></option>
+          <option value="https" data-i18n="scopeHttps"></option>
+          <option value="all" data-i18n="scopeAll"></option>
+        </select>
+        <div id="hosts-fields" class="scope-field" hidden>
+          <label for="destination-hosts" data-i18n="destinationHostsLabel"></label>
+          <input id="destination-hosts" type="text" spellcheck="false" autocomplete="off" maxlength="5200" placeholder="api.example.com">
+          <p class="help" data-i18n="hostsHelp"></p>
+        </div>
+        <div id="origin-fields" class="scope-field" hidden>
+          <label for="destination-origin" data-i18n="destinationOriginLabel"></label>
+          <input id="destination-origin" type="text" spellcheck="false" autocomplete="off" maxlength="300">
+          <p class="help" data-i18n="originHelp"></p>
+        </div>
+        <div id="initiator-fields" class="scope-field" hidden>
+          <label for="initiator-hosts" data-i18n="initiatorHostsLabel"></label>
+          <input id="initiator-hosts" type="text" spellcheck="false" autocomplete="off" maxlength="5200" placeholder="app.example.com">
+          <p class="help" data-i18n="initiatorHelp"></p>
+        </div>
+        <label><input id="credential-values" type="checkbox"> <span data-i18n="credentialValuesLabel"></span></label>
+        <button type="button" id="discard-scope" class="button" data-i18n="discardScope" hidden></button>
+      </section>
+
+      <section class="card" aria-labelledby="request-heading">
+        <div class="card-head">
+          <h3 id="request-heading" data-i18n="requestHeading">Request headers</h3>
+          <button type="button" id="add-request" class="button" data-i18n="addRequestHeader">Add request header</button>
+        </div>
+        <p class="help" data-i18n="requestHelp">Sent by the browser to the server. Set adds the header or replaces its value, Remove deletes it, Append adds a value to it.</p>
+        <p class="help" data-i18n="credentialWarning"></p>
+        <ul id="request-rows" class="items"></ul>
+        <p id="request-empty" class="muted empty" data-i18n="emptyRequest">No request headers yet.</p>
+        <details class="help">
+          <summary data-i18n="appendSummary">Which request headers can be appended?</summary>
+          <p id="append-list" class="append-list"></p>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="response-heading">
+        <div class="card-head">
+          <h3 id="response-heading" data-i18n="responseHeading">Response headers</h3>
+          <button type="button" id="add-response" class="button" data-i18n="addResponseHeader">Add response header</button>
+        </div>
+        <p class="help" data-i18n="responseHelp">Received from the server, changed before the page sees them. Append works for any response header.</p>
+        <ul id="response-rows" class="items"></ul>
+        <p id="response-empty" class="muted empty" data-i18n="emptyResponse">No response headers yet.</p>
+      </section>
+
+      <section class="card" id="filters" aria-labelledby="filters-heading">
+        <div class="card-head">
+          <h3 id="filters-heading" data-i18n="filtersHeading">URL filters</h3>
+          <button type="button" id="add-filter" class="button" data-i18n="addFilter">Add URL filter</button>
+        </div>
+        <p id="filters-scope" class="help"></p>
+        <ul id="filter-rows" class="items"></ul>
+        <p id="filters-append-note" class="muted" hidden data-i18n="filtersAppendNote">If a request matches more than one filter, each Append row is applied once per matching filter.</p>
+        <details class="help">
+          <summary data-i18n="syntaxSummary">Filter syntax</summary>
+          <ul id="syntax-list" class="syntax-list"></ul>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="types-heading">
+        <h3 id="types-heading" data-i18n="typesHeading">Request types</h3>
+        <fieldset class="types">
+          <legend class="visually-hidden" data-i18n="typesHeading">Request types</legend>
+          <label class="choice"><input type="radio" name="types-mode" id="types-all" value="all"> <span data-i18n="typesAll">All request types, including page loads (recommended)</span></label>
+          <label class="choice"><input type="radio" name="types-mode" id="types-some" value="some"> <span data-i18n="typesSome">Only the types selected below</span></label>
+          <div id="types-grid" class="types-grid"></div>
+        </fieldset>
+      </section>
+    </main>
+  </div>
+
+  <footer class="about" aria-labelledby="privacy-heading">
+    <h2 id="privacy-heading" data-i18n="privacyHeading">Privacy</h2>
+    <p data-i18n="privacyText"></p>
+    <p id="version" class="muted"></p>
+  </footer>
+  <dialog id="review-dialog" aria-labelledby="review-heading">
+    <h2 id="review-heading" data-i18n="reviewTitle"></h2>
+    <dl id="review-details"></dl>
+    <p id="review-schemes" class="help" data-i18n="reviewSchemes" hidden></p>
+    <p id="review-https-only" class="help" data-i18n="reviewHttpsOnly" hidden></p>
+    <p id="navigation-note" class="help" data-i18n="navigationNote" hidden></p>
+    <p id="review-initiator-scope" class="help" data-i18n="reviewInitiatorScope" hidden></p>
+    <p id="review-credential-breadth" class="banner warn" data-i18n="reviewCredentialBreadth" hidden></p>
+    <p id="review-plaintext" class="banner warn" data-i18n="reviewPlaintext" hidden></p>
+    <label id="review-acknowledge-label" hidden><input type="checkbox" id="review-acknowledge"> <span data-i18n="reviewAcknowledge"></span></label>
+    <p id="review-progress" role="status" data-i18n="reviewProgress" hidden></p>
+    <p id="review-error" class="banner error" role="status" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" id="review-cancel" class="button" data-i18n="cancel" autofocus></button>
+      <button type="button" id="apply-reviewed" class="button primary" data-i18n="applyReviewed"></button>
+    </div>
+  </dialog>
+  <dialog id="export-dialog" aria-labelledby="export-heading">
+    <h2 id="export-heading" data-i18n="exportTitle"></h2>
+    <p data-i18n="exportWarning"></p>
+    <div class="dialog-actions">
+      <button type="button" id="export-cancel" class="button" data-i18n="cancel" autofocus></button>
+      <button type="button" id="export-full" class="button" data-i18n="exportFull"></button>
+      <button type="button" id="export-redacted" class="button primary" data-i18n="exportRedacted"></button>
+    </div>
+  </dialog>
+</body>
+</html>

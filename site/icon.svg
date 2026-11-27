@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <!-- KeenKit Headers icon: two slider rows, "adjust what is sent and received". -->
+  <rect width="96" height="96" rx="22" fill="#0f766e"/>
+  <g stroke-width="8" stroke-linecap="round">
+    <path d="M22 34H74M22 62H74" stroke="#ffffff" stroke-opacity="0.45"/>
+    <path d="M22 34H58M22 62H38" stroke="#ffffff"/>
+  </g>
+  <circle cx="58" cy="34" r="11" fill="#ffffff"/>
+  <circle cx="38" cy="62" r="11" fill="#ffffff"/>
+</svg>

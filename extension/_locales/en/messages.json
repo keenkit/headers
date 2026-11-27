@@ -1,0 +1,877 @@
+{
+  "extName": {
+    "message": "KeenKit Headers: Modify HTTP Request and Response Headers",
+    "description": "Store title and manifest name, at most 75 characters."
+  },
+  "extShortName": {
+    "message": "KeenKit Headers"
+  },
+  "extDescription": {
+    "message": "Add, change or remove HTTP request and response headers, with profiles and URL filters. No tracking, no ads, no remote code.",
+    "description": "Store summary, at most 132 characters."
+  },
+  "optionsTitle": {
+    "message": "KeenKit Headers – editor"
+  },
+  "pauseLabel": {
+    "message": "Pause"
+  },
+  "pauseAriaLabel": {
+    "message": "Pause all header changes"
+  },
+  "accessTitle": {
+    "message": "Allow site access for this profile"
+  },
+  "accessExplain": {
+    "message": "Chrome needs site access for the destinations and requesting sites you chose. Chrome sends configured request headers to matching servers."
+  },
+  "accessButton": {
+    "message": "Allow site access"
+  },
+  "pausedBanner": {
+    "message": "Chrome confirmed that the rules were removed. Resume to use the last applied profile."
+  },
+  "errorExplain": {
+    "message": "Chrome rejected the rule update and confirmed removal of the previous rules. Review your settings or retry."
+  },
+  "profileLabel": {
+    "message": "Profile"
+  },
+  "editScope": {
+    "message": "Review and apply"
+  },
+  "headerKindLabel": {
+    "message": "Which headers to show"
+  },
+  "requestTab": {
+    "message": "Request"
+  },
+  "responseTab": {
+    "message": "Response"
+  },
+  "emptyRows": {
+    "message": "No headers in this list yet."
+  },
+  "openEditor": {
+    "message": "Open full editor"
+  },
+  "profilesHeading": {
+    "message": "Profiles"
+  },
+  "newProfile": {
+    "message": "New"
+  },
+  "duplicateProfile": {
+    "message": "Duplicate"
+  },
+  "moveUp": {
+    "message": "Move profile up"
+  },
+  "moveDown": {
+    "message": "Move profile down"
+  },
+  "deleteProfile": {
+    "message": "Delete"
+  },
+  "ioHeading": {
+    "message": "Import and export"
+  },
+  "importFile": {
+    "message": "Import from file…"
+  },
+  "exportOne": {
+    "message": "Export this profile"
+  },
+  "exportAll": {
+    "message": "Export all profiles"
+  },
+  "pasteSummary": {
+    "message": "Paste JSON instead"
+  },
+  "pasteLabel": {
+    "message": "JSON to import"
+  },
+  "pasteButton": {
+    "message": "Import pasted JSON"
+  },
+  "importHint": {
+    "message": "Imported profiles stay inactive until reviewed and applied. Unsupported scope switches header rows off."
+  },
+  "editorHeading": {
+    "message": "Edit profile"
+  },
+  "profileNameLabel": {
+    "message": "Profile name"
+  },
+  "activeTag": {
+    "message": "Applied profile"
+  },
+  "useProfile": {
+    "message": "Review and apply"
+  },
+  "inactiveNote": {
+    "message": "Edits are saved as a draft. Review and apply them to change live traffic."
+  },
+  "requestHeading": {
+    "message": "Request headers"
+  },
+  "addRequestHeader": {
+    "message": "Add request header"
+  },
+  "requestHelp": {
+    "message": "Chrome sends these headers to matching servers. Set replaces or adds a value. Remove deletes the header. Append adds another value where Chrome allows it."
+  },
+  "emptyRequest": {
+    "message": "No request headers yet."
+  },
+  "appendSummary": {
+    "message": "Which request headers can be appended?"
+  },
+  "responseHeading": {
+    "message": "Response headers"
+  },
+  "addResponseHeader": {
+    "message": "Add response header"
+  },
+  "responseHelp": {
+    "message": "Chrome can change response headers before the page sees them. Browser-controlled headers may behave differently."
+  },
+  "emptyResponse": {
+    "message": "No response headers yet."
+  },
+  "filtersHeading": {
+    "message": "URL filters"
+  },
+  "addFilter": {
+    "message": "Add URL filter"
+  },
+  "filtersAppendNote": {
+    "message": "If a request matches more than one filter, each Append row is applied once per matching filter."
+  },
+  "syntaxSummary": {
+    "message": "Filter syntax"
+  },
+  "typesHeading": {
+    "message": "Request types"
+  },
+  "typesAll": {
+    "message": "All supported request types, including page loads"
+  },
+  "typesSome": {
+    "message": "Only the types selected below"
+  },
+  "privacyHeading": {
+    "message": "Privacy"
+  },
+  "privacyText": {
+    "message": "Profiles and rules are stored in this browser. Chrome sends configured request values to matching servers. Setting or appending values uses HTTPS unless you approve one exact development HTTP origin. Both JSON export modes retain profile names, destinations and filters. Full exports also include plaintext header values. The extension makes no network requests of its own."
+  },
+  "titleActiveOne": {
+    "message": "KeenKit Headers: 1 enabled modification in $PROFILE$",
+    "placeholders": {
+      "profile": {
+        "content": "$2"
+      }
+    }
+  },
+  "titleActiveMany": {
+    "message": "KeenKit Headers: $COUNT$ enabled modifications in $PROFILE$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "profile": {
+        "content": "$2"
+      }
+    }
+  },
+  "titlePaused": {
+    "message": "KeenKit Headers is paused. Chrome confirmed rule removal."
+  },
+  "titleNoAccess": {
+    "message": "KeenKit Headers is off until you allow site access for this profile."
+  },
+  "titleBlocked": {
+    "message": "KeenKit Headers: profile “$PROFILE$” has a problem, no headers are changed",
+    "placeholders": {
+      "profile": {
+        "content": "$1"
+      }
+    }
+  },
+  "titleError": {
+    "message": "KeenKit Headers: Chrome rejected the update. Previous rules were cleared."
+  },
+  "titleIdle": {
+    "message": "KeenKit Headers: no headers to change (profile “$PROFILE$”)",
+    "placeholders": {
+      "profile": {
+        "content": "$1"
+      }
+    }
+  },
+  "untitledProfile": {
+    "message": "Untitled profile"
+  },
+  "defaultProfileName": {
+    "message": "Profile $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "charSpace": {
+    "message": "a space"
+  },
+  "charTab": {
+    "message": "a tab"
+  },
+  "issueNameEmpty": {
+    "message": "Enter a header name."
+  },
+  "issueNameInvalid": {
+    "message": "Header names can’t contain $CHAR$.",
+    "placeholders": {
+      "char": {
+        "content": "$1"
+      }
+    }
+  },
+  "issueNameTooLong": {
+    "message": "Header names can be at most $MAX$ characters long.",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "issueValueInvalid": {
+    "message": "Header values can’t contain line breaks."
+  },
+  "issueValueTooLong": {
+    "message": "Header values can be at most $MAX$ characters long.",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "issueOperationInvalid": {
+    "message": "Choose Set, Append or Remove."
+  },
+  "issueAppendNotSupported": {
+    "message": "Chrome can append only to standard request headers that take several values, such as Accept-Language or Cookie, not to “$HEADER$”. Use Set instead.",
+    "placeholders": {
+      "header": {
+        "content": "$1"
+      }
+    }
+  },
+  "issueConflict": {
+    "message": "Not applied: an earlier row already changes “$HEADER$”.",
+    "placeholders": {
+      "header": {
+        "content": "$1"
+      }
+    }
+  },
+  "issueFilterTypeInvalid": {
+    "message": "Choose URL filter or Regex."
+  },
+  "issueFilterEmpty": {
+    "message": "Enter a URL pattern. Until then this filter matches nothing."
+  },
+  "issueFilterTooLong": {
+    "message": "Patterns can be at most $MAX$ characters long.",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "issueFilterNonAscii": {
+    "message": "Use only ASCII characters. For an international domain name, use its punycode form (xn--…)."
+  },
+  "issueFilterDomainWildcard": {
+    "message": "A filter can’t start with “||*”. Write a domain after “||” (for example ||example.com) or start with “*”."
+  },
+  "issueRegexSyntax": {
+    "message": "Chrome can’t use this regular expression. Chrome uses RE2 syntax, which has no lookahead and no backreferences."
+  },
+  "issueRegexTooComplex": {
+    "message": "This regular expression is too complex for Chrome. Make it simpler."
+  },
+  "issueInvalidProfile": {
+    "message": "This profile is damaged. Duplicate it, then delete the original."
+  },
+  "issueResourceTypesEmpty": {
+    "message": "Not applied: choose at least one request type."
+  },
+  "issueNoValidFilters": {
+    "message": "Fix or disable each invalid URL filter before applying this profile."
+  },
+  "issueTooManyFilters": {
+    "message": "Not applied: a profile can have at most $MAX$ URL filters.",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "issueTooManyRules": {
+    "message": "Not applied: this profile needs $COUNT$ rules and Chrome allows $MAX$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "issueTooManyRegexRules": {
+    "message": "Not applied: this profile has $COUNT$ regex filters and Chrome allows $MAX$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "issueUnknown": {
+    "message": "This entry can’t be used."
+  },
+  "rowEnabledRequestLabel": {
+    "message": "Apply this request header"
+  },
+  "rowEnabledResponseLabel": {
+    "message": "Apply this response header"
+  },
+  "headerNamePlaceholder": {
+    "message": "Header name"
+  },
+  "headerNameLabel": {
+    "message": "Header name"
+  },
+  "headerValueLabel": {
+    "message": "Header value"
+  },
+  "headerValuePlaceholder": {
+    "message": "Value"
+  },
+  "valueNotUsed": {
+    "message": "Not needed for Remove"
+  },
+  "operationLabel": {
+    "message": "Operation"
+  },
+  "opSet": {
+    "message": "Set"
+  },
+  "opAppend": {
+    "message": "Append"
+  },
+  "opRemove": {
+    "message": "Remove"
+  },
+  "deleteRowLabel": {
+    "message": "Delete this header row"
+  },
+  "filterEnabledLabel": {
+    "message": "Use this URL filter"
+  },
+  "filterTypeLabel": {
+    "message": "Filter type"
+  },
+  "filterTypeUrl": {
+    "message": "URL filter"
+  },
+  "filterTypeRegex": {
+    "message": "Regex"
+  },
+  "filterPatternLabel": {
+    "message": "URL pattern"
+  },
+  "filterUrlPlaceholder": {
+    "message": "e.g. ||example.com^"
+  },
+  "filterRegexPlaceholder": {
+    "message": "^https://example\\.com/api/"
+  },
+  "deleteFilterLabel": {
+    "message": "Delete this URL filter"
+  },
+  "statusPaused": {
+    "message": "Paused. Chrome confirmed removal."
+  },
+  "statusNoAccess": {
+    "message": "Off. This profile needs site access."
+  },
+  "statusGetStarted": {
+    "message": "Add a header and review the profile to get started"
+  },
+  "statusError": {
+    "message": "Chrome rejected the update. Previous rules were cleared."
+  },
+  "statusBlocked": {
+    "message": "Off. Review the profile’s scope in the editor."
+  },
+  "statusActiveOne": {
+    "message": "1 enabled modification"
+  },
+  "statusActiveMany": {
+    "message": "$COUNT$ enabled modifications",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusWorking": {
+    "message": "Waiting for Chrome to confirm the rule state…"
+  },
+  "statusIdle": {
+    "message": "No enabled modifications"
+  },
+  "filtersScopeNone": {
+    "message": "Filters only apply in URL-filtered mode. Disable or remove enabled filters before choosing another mode."
+  },
+  "filtersScopeSome": {
+    "message": "A request must match at least one enabled filter and the chosen destination scope."
+  },
+  "typeMainFrame": {
+    "message": "Pages"
+  },
+  "typeSubFrame": {
+    "message": "Frames"
+  },
+  "typeStylesheet": {
+    "message": "Stylesheets"
+  },
+  "typeScript": {
+    "message": "Scripts"
+  },
+  "typeImage": {
+    "message": "Images"
+  },
+  "typeFont": {
+    "message": "Fonts"
+  },
+  "typeObject": {
+    "message": "Plugins"
+  },
+  "typeXhr": {
+    "message": "Fetch and XHR"
+  },
+  "typePing": {
+    "message": "Pings and beacons"
+  },
+  "typeCspReport": {
+    "message": "CSP reports"
+  },
+  "typeMedia": {
+    "message": "Media"
+  },
+  "typeWebsocket": {
+    "message": "WebSockets"
+  },
+  "typeWebtransport": {
+    "message": "WebTransport"
+  },
+  "typeWebbundle": {
+    "message": "Web bundles"
+  },
+  "typeOther": {
+    "message": "Other"
+  },
+  "importErrorNotJson": {
+    "message": "This file is not valid JSON."
+  },
+  "importErrorUnrecognized": {
+    "message": "This file does not look like an export of header profiles."
+  },
+  "importErrorNewer": {
+    "message": "This file comes from a newer version of KeenKit Headers. Update the extension, then import it again."
+  },
+  "importErrorEmpty": {
+    "message": "The file contains no profiles."
+  },
+  "importErrorTooLarge": {
+    "message": "This JSON exceeds the import limit. KeenKit backups can be up to 12 MiB. Other imports can be up to 2 MiB."
+  },
+  "importDoneOne": {
+    "message": "Imported 1 profile"
+  },
+  "importDoneMany": {
+    "message": "Imported $N$ profiles",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "importCounts": {
+    "message": "– request headers: $REQUEST$, response headers: $RESPONSE$, URL filters: $FILTERS$",
+    "placeholders": {
+      "request": {
+        "content": "$1"
+      },
+      "response": {
+        "content": "$2"
+      },
+      "filters": {
+        "content": "$3"
+      }
+    }
+  },
+  "importAttention": {
+    "message": "($N$ to check, marked in the editor)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "importNotesTitle": {
+    "message": "Skipped or changed"
+  },
+  "importedProfileName": {
+    "message": "Imported profile $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteUnnamedRows": {
+    "message": "“$PROFILE$”: header rows without a name were skipped ($COUNT$).",
+    "placeholders": {
+      "profile": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "noteEmptyValues": {
+    "message": "“$PROFILE$”: headers with an empty value will be sent with an empty value ($COUNT$). Choose Remove where a header should be removed.",
+    "placeholders": {
+      "profile": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "noteFeature": {
+    "message": "“$PROFILE$”: “$KEY$” is not supported, its active entries were not imported ($COUNT$).",
+    "placeholders": {
+      "profile": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      },
+      "count": {
+        "content": "$3"
+      }
+    }
+  },
+  "noteRowsOff": {
+    "message": "“$PROFILE$”: header rows were switched off because the scope needs review.",
+    "placeholders": {
+      "profile": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteTruncatedRows": {
+    "message": "“$PROFILE$”: only the first $MAX$ rows of a header list were imported.",
+    "placeholders": {
+      "profile": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noteTruncatedProfiles": {
+    "message": "Profiles left out because the list is full: $COUNT$ (room for $MAX$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noteSkippedEntries": {
+    "message": "Entries that are not profiles were skipped ($COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyName": {
+    "message": "$NAME$ (copy)",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDelete": {
+    "message": "Delete the profile “$NAME$”? This can’t be undone. Export it first if you may need it again.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "syntaxDomain": {
+    "message": "matches example.com and its subdomains at a hostname boundary."
+  },
+  "syntaxStart": {
+    "message": "matches URLs that start with this text"
+  },
+  "syntaxContains": {
+    "message": "matches URLs that contain /api/ anywhere"
+  },
+  "syntaxWildcard": {
+    "message": "matches any characters"
+  },
+  "syntaxSeparator": {
+    "message": "matches a separator such as /, ?, : or the end of the URL"
+  },
+  "syntaxRegex": {
+    "message": "a regular expression (choose Regex); Chrome uses RE2 syntax"
+  },
+  "versionLabel": {
+    "message": "Version $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "destinationsTitle": {
+    "message": "Destinations and requesting sites"
+  },
+  "scopeModeLabel": {
+    "message": "Destination scope"
+  },
+  "scopeUnset": {
+    "message": "Choose a scope"
+  },
+  "scopeFiltered": {
+    "message": "Selected sites with URL filters"
+  },
+  "scopeHosts": {
+    "message": "Selected sites without URL filters"
+  },
+  "scopeHttps": {
+    "message": "One exact HTTPS origin"
+  },
+  "scopeAll": {
+    "message": "All HTTP and HTTPS sites"
+  },
+  "destinationHostsLabel": {
+    "message": "Destination hostnames"
+  },
+  "hostsHelp": {
+    "message": "Enter hostnames separated by commas or spaces. DNS names include subdomains. Values can be set or appended over HTTPS. Removal-only profiles can also use HTTP."
+  },
+  "destinationOriginLabel": {
+    "message": "Exact destination origin"
+  },
+  "initiatorHostsLabel": {
+    "message": "Additional requesting sites (optional)"
+  },
+  "initiatorHelp": {
+    "message": "Enter hostnames of sites that start requests to the destinations, such as a frontend calling an API. Additional DNS names include subdomains and can use HTTP or HTTPS."
+  },
+  "discardScope": {
+    "message": "Discard unsupported imported scope"
+  },
+  "confirmDiscardScope": {
+    "message": "Discard the unsupported imported scope? Review the remaining destinations and request types before turning any imported rows back on."
+  },
+  "credentialWarning": {
+    "message": "Standard credential headers and profiles marked as containing credentials need one exact destination. Use HTTPS for secrets. Plain HTTP requires a separate confirmation for an exact local or private development origin."
+  },
+  "draftApplied": {
+    "message": "The saved draft matches the last applied profile."
+  },
+  "popupDraft": {
+    "message": "Draft. Open the editor to review and apply these changes."
+  },
+  "issueFilterBoundary": {
+    "message": "Add a hostname boundary, for example ||example.com^, before using this domain filter."
+  },
+  "issueImportScope": {
+    "message": "Imported scope needs review for $FIELDS$. Check the filters and request types before discarding the unsupported scope.",
+    "placeholders": {
+      "fields": {
+        "content": "$1"
+      }
+    }
+  },
+  "issueScopeRequired": {
+    "message": "Choose the destinations before applying this profile."
+  },
+  "issueCredentialScope": {
+    "message": "Credential headers require one exact HTTPS destination or a reviewed local or private HTTP origin."
+  },
+  "issueFiltersRequired": {
+    "message": "Enable at least one URL filter or explicitly choose a different scope."
+  },
+  "issueFiltersIncompatible": {
+    "message": "Disable enabled URL filters or choose URL-filtered mode."
+  },
+  "issueDestinationHosts": {
+    "message": "Enter valid destination hostnames, for example api.example.com."
+  },
+  "issueInitiatorHosts": {
+    "message": "Enter valid requesting hostnames, for example app.example.com."
+  },
+  "issueDestinationOrigin": {
+    "message": "Enter one full origin with the scheme shown in the selected destination scope."
+  },
+  "titlePending": {
+    "message": "KeenKit Headers is waiting for Chrome to confirm rule status."
+  },
+  "titleUnverified": {
+    "message": "KeenKit Headers could not verify rule removal. Disable the extension if rules must stop now."
+  },
+  "statusUnverified": {
+    "message": "Chrome could not verify rule removal."
+  },
+  "statusSaveError": {
+    "message": "Settings could not be saved. Chrome may still use the previous rules."
+  },
+  "statusConflict": {
+    "message": "Settings changed in another extension page. Reload to get the latest saved settings."
+  },
+  "warningUnverified": {
+    "message": "Previous rules may still change traffic. Retry removal. If you need the changes to stop now, disable KeenKit Headers on Chrome’s extensions page."
+  },
+  "retryRules": {
+    "message": "Retry Chrome update"
+  },
+  "disableHelp": {
+    "message": "Open Chrome extensions"
+  },
+  "retrySave": {
+    "message": "Retry saving"
+  },
+  "reloadSettings": {
+    "message": "Reload settings"
+  },
+  "reviewTitle": {
+    "message": "Review where this profile applies"
+  },
+  "reviewProfile": {
+    "message": "Profile"
+  },
+  "reviewDestinations": {
+    "message": "Destinations"
+  },
+  "reviewFilters": {
+    "message": "Enabled URL filters"
+  },
+  "reviewTypes": {
+    "message": "Request types"
+  },
+  "reviewOrigins": {
+    "message": "Chrome site access for destinations and requesting sites"
+  },
+  "reviewNoTraffic": {
+    "message": "No matching traffic"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "applyReviewed": {
+    "message": "Apply profile"
+  },
+  "reviewChanged": {
+    "message": "The draft changed. Close this review and check the updated scope."
+  },
+  "permissionDeclined": {
+    "message": "Chrome site access was declined. The previously applied profile stays in place."
+  },
+  "permissionFailed": {
+    "message": "Chrome could not grant site access. Try again."
+  },
+  "reviewSaveFailed": {
+    "message": "The profile could not be saved. The editor will keep your draft."
+  },
+  "exportTitle": {
+    "message": "Export profiles as JSON"
+  },
+  "exportWarning": {
+    "message": "A full export includes all header values in plaintext, including disabled rows. A redacted export removes every header value and turns off rows that set or append values. Both exports keep profile names, destinations, filters and header names. Check those fields for secrets before sharing the file."
+  },
+  "exportFull": {
+    "message": "Export with values"
+  },
+  "exportRedacted": {
+    "message": "Export without header values"
+  },
+  "navigationNote": {
+    "message": "Top-level page loads match by destination. The requesting-site list limits other requests."
+  },
+  "reviewSchemes": {
+    "message": "Destination domains include DNS subdomains and match any port."
+  },
+  "scopeHttp": {
+    "message": "One exact HTTP origin"
+  },
+  "originHelp": {
+    "message": "Enter the full origin, including the matching scheme and any non-default port. Only that origin can receive these headers."
+  },
+  "credentialValuesLabel": {
+    "message": "This profile contains custom authentication header values"
+  },
+  "issuePublicHttpValues": {
+    "message": "Setting or appending values over HTTP requires an exact localhost, loopback or private IPv4 development origin. Use HTTPS for public destinations."
+  },
+  "reviewHttpsOnly": {
+    "message": "This profile applies over HTTPS."
+  },
+  "reviewInitiators": {
+    "message": "Requesting domains for other request types"
+  },
+  "reviewAnyInitiators": {
+    "message": "Any requesting site Chrome grants access to"
+  },
+  "reviewInitiatorScope": {
+    "message": "Chrome matches requesting domains and their subdomains. The site access shown above further limits the schemes, hosts and ports Chrome can use."
+  },
+  "reviewCredentialBreadth": {
+    "message": "The additional requesting domains can include subdomains, either scheme and any port. Those sites can start requests that send the configured credentials to the exact destination."
+  },
+  "reviewPlaintext": {
+    "message": "Chrome can send these header values over unencrypted HTTP to this development origin. Anyone who can observe the traffic may read them. Use only on a trusted development network."
+  },
+  "reviewAcknowledge": {
+    "message": "I understand and approve this scope."
+  },
+  "reviewProgress": {
+    "message": "Saving the reviewed profile…"
+  },
+  "reviewPrepareFailed": {
+    "message": "Chrome could not prepare the site access change. Retry Apply."
+  },
+  "statusReportFailed": {
+    "message": "Chrome could not confirm the rule status. Retry the update."
+  }
+}

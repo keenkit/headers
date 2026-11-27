@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="extShortName">KeenKit Headers</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <img src="icons/icon-32.png" alt="" width="20" height="20">
+    <h1 data-i18n="extShortName">KeenKit Headers</h1>
+    <label class="switch">
+      <span data-i18n="pauseLabel">Pause</span>
+      <input type="checkbox" role="switch" id="pause" data-i18n-attr="aria-label:pauseAriaLabel">
+    </label>
+  </header>
+
+  <main>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="access" class="banner warn" hidden aria-labelledby="access-title">
+      <strong id="access-title" data-i18n="accessTitle">Allow site access to change headers</strong>
+      <p data-i18n="accessExplain">Chrome needs site access to apply this profile. Chrome sends configured request headers to matching servers.</p>
+      <button type="button" id="access-button" class="button primary" data-i18n="accessButton">Allow site access</button>
+    </section>
+
+    <section id="paused" class="banner paused" hidden>
+      <p data-i18n="pausedBanner">Paused. Chrome confirmed that the rules were removed.</p>
+    </section>
+
+    <section id="error" class="banner error" hidden>
+      <p id="rule-warning" data-i18n="warningUnverified" hidden></p>
+      <p id="rule-error" data-i18n="errorExplain" hidden></p>
+      <button type="button" id="retry-rules" class="button" data-i18n="retryRules"></button>
+      <button type="button" id="disable-help" class="button" data-i18n="disableHelp"></button>
+    </section>
+    <button type="button" id="retry-save" class="button" data-i18n="retrySave" hidden></button>
+    <button type="button" id="reload" class="button" data-i18n="reloadSettings" hidden></button>
+
+    <div class="field">
+      <label for="profile" data-i18n="profileLabel">Profile</label>
+      <select id="profile"></select>
+    </div>
+
+    <p class="scope">
+      <span id="scope"></span>
+      <button type="button" id="edit-scope" class="link" data-i18n="editScope">Edit</button>
+    </p>
+
+    <div class="segmented" role="radiogroup" data-i18n-attr="aria-label:headerKindLabel">
+      <input type="radio" name="direction" id="dir-request" value="request" checked>
+      <label for="dir-request"><span data-i18n="requestTab">Request headers</span> <span class="count" id="count-request"></span></label>
+      <input type="radio" name="direction" id="dir-response" value="response">
+      <label for="dir-response"><span data-i18n="responseTab">Response headers</span> <span class="count" id="count-response"></span></label>
+    </div>
+
+    <ul id="rows" class="items rows"></ul>
+    <p id="empty" class="empty muted" hidden data-i18n="emptyRows">No headers in this list yet.</p>
+  </main>
+
+  <footer class="actions">
+    <button type="button" id="add-row" class="button primary"></button>
+    <button type="button" id="open-editor" class="link" data-i18n="openEditor">Open full editor</button>
+  </footer>
+</body>
+</html>

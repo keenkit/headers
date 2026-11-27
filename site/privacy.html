@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy – KeenKit Headers</title>
+  <meta name="description" content="How KeenKit Headers stores profiles, changes headers in Chrome and Microsoft Edge, and exports configuration.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="icon.svg" alt="">KeenKit Headers</a>
+      <a href="./">Home</a>
+    </div>
+  </header>
+
+  <main class="wrap prose">
+    <h1>Privacy policy</h1>
+    <p class="meta">This policy applies to KeenKit Headers 0.1.2 for Chrome and Microsoft Edge. The two packages are identical. Effective 26 November 2026.</p>
+
+    <h2>What the extension stores</h2>
+    <p>Profiles and settings, including configured header names and values, destinations, requesting sites, URL filters and request types, are stored on your device in <code>chrome.storage.local</code>. Your browser stores applied rules in its local extension rule store. It also keeps a rule status report in <code>chrome.storage.session</code> until the browser closes. The extension uses local storage without browser sync.</p>
+
+    <h2>What your browser sends</h2>
+    <p>Your browser sends configured request header names and values to servers on matching requests. Values can contain authentication information such as tokens, cookies or API keys, and other information you enter. Your browser sets and appends values over HTTPS by default. To send values over unencrypted HTTP, you must review one exact localhost, loopback or private IPv4 development origin and explicitly acknowledge the warning. Standard credential headers and profiles you mark as containing custom authentication values require one exact destination. For additional requesting domains, the review explains their scheme, subdomain and port scope.</p>
+    <p>KeenKit Headers makes no network requests of its own. It has no analytics, telemetry, ads, or remote code. KeenKit uses the configured information only to provide the header changes and profile tools you choose. The extension does not read page content or browsing history.</p>
+
+    <h2>JSON exports</h2>
+    <p>The editor downloads JSON to your device when you choose Export. Full exports contain plaintext header values, including values in disabled rows. Anyone with the file can read those values. The redacted option omits every header value and turns off the exported rows that set or append values. Both export choices retain profile names, destinations, filters and header names. Check those fields for secrets before sharing either file.</p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><code>declarativeNetRequestWithHostAccess</code> installs header rules. Your browser applies rules with granted site access.</li>
+      <li><code>storage</code> keeps local settings and the session rule status.</li>
+      <li>Optional HTTP and HTTPS site access covers the destinations and requesting sites you review before Apply. Top-level page loads match by destination. Other requests use the reviewed requesting domains and browser grants. Exact origins request the reviewed scheme, host and port. The extension releases grants no longer needed by the applied profile. All-sites value changes request HTTPS access. Your browser’s site settings let you withdraw grants.</li>
+    </ul>
+
+    <h2>Limited Use</h2>
+    <p>KeenKit Headers’ use of information received from Chrome APIs adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/policies#limited-use">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h2>Removing your data</h2>
+    <p>Delete profiles in the editor or uninstall the extension to remove its browser-stored data. Manage downloaded JSON files separately on your device.</p>
+
+    <h2>This website</h2>
+    <p>This website sets no cookies and loads no analytics or third-party scripts. Like any web server, the hosting provider may record technical request data, such as IP addresses, in its logs.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If a future version changes what is stored or sent, this page will say so before that version is published, with a new effective date.</p>
+
+    <h2>Contact</h2>
+    <p>KeenKit is operated by an independent developer. Contact <a href="mailto:support@keenkit.app">support@keenkit.app</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 KeenKit</span>
+      <span><a href="./">KeenKit Headers</a></span>
+    </div>
+  </footer>
+</body>
+</html>
